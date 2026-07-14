@@ -1,0 +1,22 @@
+{
+  "id": "test-1",
+  "title": "Test SIEM Diagram",
+  "category": "siem",
+  "width": 1200,
+  "height": 700,
+  "nodes": [
+    {"id":"n1","shapeId":"generic.firewall","label":"Palo Alto Firewall","sublabel":"DMZ","x":50,"y":300,"width":140,"height":70,"fill":"#FBE5E1","stroke":"#C00000"},
+    {"id":"n2","shapeId":"security.collector","label":"Log Collector","sublabel":"Filebeat","x":300,"y":300,"width":140,"height":70,"fill":"#D9F0EE","stroke":"#1F8A8A"},
+    {"id":"n3","shapeId":"security.siem","label":"Splunk SIEM","sublabel":"Production","x":550,"y":300,"width":160,"height":80,"fill":"#D6E5F4","stroke":"#2F5597"},
+    {"id":"n4","shapeId":"security.dashboard","label":"Analyst Dashboard","sublabel":"SOC","x":800,"y":200,"width":150,"height":80,"fill":"#E6DAF0","stroke":"#7030A0"},
+    {"id":"n5","shapeId":"security.soar","label":"SOAR","sublabel":"Auto-Response","x":800,"y":400,"width":140,"height":70,"fill":"#E6DAF0","stroke":"#7030A0"}
+  ],
+  "edges": [
+    {"id":"e1","source":"n1","target":"n2","label":"syslog","kind":"solid","targetEnd":"arrow","color":"#404040"},
+    {"id":"e2","source":"n2","target":"n3","label":"forward","kind":"solid","targetEnd":"arrow","color":"#404040"},
+    {"id":"e3","source":"n3","target":"n4","label":"alerts","kind":"solid","targetEnd":"arrow","color":"#404040"},
+    {"id":"e4","source":"n3","target":"n5","label":"incidents","kind":"dashed","targetEnd":"arrow","color":"#404040"}
+  ],
+  "groups": [],
+  "meta": {"prompt":"test","attempt":1,"score":95}
+}
